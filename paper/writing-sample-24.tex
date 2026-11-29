@@ -1,0 +1,563 @@
+\documentclass[12pt]{article}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{authblk}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+
+\onehalfspacing
+\captionsetup{font=small}
+
+\title{Smoke and Strife: Fire Exposure and Social Conflict in Indonesia}
+\author{Hariaksha Gunda\thanks{Email: \href{mailto:hgunda@crimson.ua.edu}{hgunda@crimson.ua.edu}. Code is available at \url{https://github.com/Hariaksha/smoke-and-strife}. This writing sample is an excerpt of a longer working paper, which reports the full set of robustness checks. All errors are my own.}}
+\affil{The University of Alabama}
+\date{Writing sample, \today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Seasonal land and forest fires blanket much of Indonesia in severe air pollution (``haze'') each year. I ask whether exposure to this fire-driven pollution affects social conflict, using fire activity upwind of each of 481 districts, whose smoke the prevailing wind would carry toward the district, as a source of variation driven by wind rather than by local conditions. In districts where conflict is common, more upwind fire reduces monthly conflict events. In proportional terms the effect is similar in all districts, but it is detectable in event counts only where conflict is frequent. The result is robust to excluding the district's own fires, controlling for local weather, and adding next month's fire as a placebo. Two tests point to two channels. Protests fall with smoke from fires in other provinces, which cannot draw on local security forces, consistent with a direct effect of smoke. Events carried out by security forces fall about five times as much as protests in proportional terms, and significantly only with fires in the district's own province, whose fire response the same forces staff, consistent with diversion of state capacity. Fatal events fall more than other events, which argues against a reporting explanation. The negative effect contrasts with evidence that pollution raises individual crime, and suggests that environmental shocks can reduce collective contention both through smoke and by diverting security forces to disaster response.
+
+\medskip
+\noindent\textbf{JEL codes:} Q53, Q54, D74, H56 \quad \textbf{Keywords:} air pollution, wildfire, conflict, Indonesia, state capacity
+\end{abstract}
+
+\section{Introduction}
+
+A large literature links climate variation to conflict, typically through slow-moving channels such as agricultural income shocks and resource scarcity \citep{hsiang2013quantifying, burkehsiangmiguel2015}. Indonesia offers a different kind of environmental shock. Each dry season, peat and forest fires set to clear land, and intensified by El Ni\~{n}o, produce haze that degrades air quality across much of the western archipelago. Haze is acute, salient, and geographically uneven: it affects outdoor mobility, schools and markets, public health, and the work of the police and military units that respond to fires. Its effect on conflict is not obvious in advance. Studies of air pollution and crime find that pollution raises aggressive and violent behavior \citep{herrnstadt2021, burkhardt2019}, which predicts more conflict. But haze may also keep people indoors and draw security forces into firefighting, which predicts less of the collective and state-led contention recorded in conflict data.
+
+This paper estimates the effect of exposure to fire-driven haze on social conflict at the district-month level. Local fires are a poor measure of exposure, because the land disputes, weak governance, and economic distress that drive conflict may also drive land-clearing fires. I therefore exploit the physics of smoke transport. For each district and month, I measure the total fire radiative power (FRP) of fires that lie \emph{upwind} of the district: within 300\,km and within $45^{\circ}$ of the direction the wind blows from. Conditional on district and year-month fixed effects, this upwind fire activity changes the district's smoke exposure through the wind but is plausibly unrelated to the district's own political and economic shocks. I build the measure for 481 districts (\emph{kabupaten} and \emph{kota}), linking NASA VIIRS fire detections, ERA5 wind fields, and ACLED conflict events in a panel of 60,125 district-months from 2015 to 2025.
+
+The main evidence is the reduced form: the effect of upwind fire on conflict, which requires only that wind-driven variation in upwind fire is unrelated to local conflict shocks. In districts where conflict occurs in at least 30\% of months, a one-log-point increase in upwind FRP reduces conflict events by 0.026 per district-month ($p=0.002$), about 1.9\% of the mean. Across all districts the estimate is small and insignificant. These results are consistent: when districts are grouped by their conflict history \emph{before} the estimation window, the effect in levels grows steadily with prior conflict, but in proportional terms it is about the same everywhere. Upwind fire appears to reduce conflict by a small, similar percentage in all districts, which is measurable only where conflict is frequent. In September and October 2015, at the height of that year's haze, upwind fire in these districts was 1.5 to 2.3 log points above its usual level for those months, which the estimate translates into about 3--4\% fewer conflict events.
+
+The result survives the main threats to identification. Next month's upwind fire does not predict this month's conflict. The estimate is unchanged when fires inside the district are excluded from the upwind measure, and when local rainfall and temperature, which drive both fire and agricultural income, are controlled for. It is larger in 2018--2025, when ACLED's coverage of Indonesia is more complete, and it is smaller but still significant when Papua, the site of an active insurgency, is excluded. A placebo instrument built from fires upwind of a distant district has no effect.
+
+I then ask why conflict falls. If haze kept people indoors, protests should fall most. If it diverted police and military units to fire response, events carried out by state forces should fall most. If it crowded out conflict reporting, low-salience and imprecisely recorded events should fall most. In proportional terms, events carried out by state forces fall by about 6\% per log point of upwind fire, about five times as much as peaceful protests; fatal events, the least likely to go unreported, fall more than other events; and imprecisely recorded events do not fall. A further test separates smoke from fire response. Indonesia organizes its fire task forces by province, with the provincial military commander and police chief as deputy commanders, so fires in a district's own province draw on its security forces, while fires in another province reach it only as smoke. The decline in protests comes from other-province fire, which points to a direct effect of smoke. The decline in state violence is significant only for same-province fire, consistent with the diversion of security forces, although the other-province estimate is too imprecise to reject equal effects.
+
+The paper contributes to three literatures. First, it adds to work on pollution and behavior \citep{herrnstadt2021, bondyrothsager2020, burkhardt2019}, which finds that short-run pollution increases individual crime. I find the opposite sign for collective and state-led contention. Second, it adds to the climate-and-conflict literature by documenting acute channels that operate within the month, through smoke itself and through the state's response to environmental disasters. Third, it brings district-level evidence to the political-science debate over whether disasters raise or lower conflict and repression \citep{nelrigharts2008, slettebak2012, woodwright2016}, by isolating a recurring disaster whose response demonstrably draws on the security forces.
+
+\section{Setting and Related Literature}
+\label{sec:lit}
+
+\paragraph{Indonesian haze.} Indonesian fires are mostly set to clear land for plantations and agriculture, and in El Ni\~{n}o years they burn out of control in drained peatlands. The resulting haze is a severe pollution shock: smoke from the 1997 fires caused an estimated 15,600 fetal, infant, and child deaths \citep{jayachandran2009}, and fire emissions in strong El Ni\~{n}o years raise regional adult cardiovascular mortality by about 2\% \citep{marlier2013}. \citet{sheldonsankaran2017} use Indonesian FRP to instrument Singaporean air pollution, but aggregate fires across all of Indonesia because they lack consistent wind data. The upwind measure here adds that directional refinement at the district level.
+
+\paragraph{Pollution and behavior.} Wind-based designs show that pollution raises crime. \citet{herrnstadt2021} find that violent crime rises by 1.9\% on the downwind side of Chicago interstates; \citet{bondyrothsager2020} find that a 10-point increase in London's air quality index raises crime by 2.6\%; and \citet{burkhardt2019} find that PM2.5 raises violent crime across US counties. These studies concern individual acts. The events in conflict data are collective or organized, and may respond differently.
+
+\paragraph{Disasters, state capacity, and conflict.} Political scientists disagree on how disasters affect conflict. \citet{nelrigharts2008} find that disasters raise the risk of civil conflict, in part because they weaken state capacity, while \citet{slettebak2012} finds that climate-related disasters lower it. \citet{woodwright2016} find that governments escalate repression after rapid-onset disasters. Evidence from economics shows that the deployment of security forces has measurable effects: redeploying police in London after the 2005 terror attacks reduced crime where they were sent \citep{dracamachinwitt2011}. The closest Indonesian precedent is \citet{lu2023fish}, who use a spatial design to show that fish catches raise conflict, with protests and riots the most responsive event types.
+
+\paragraph{Fire response and the security forces.} Presidential instructions issued during the 2015 fires and again in 2020 direct the armed forces (TNI) and national police (Polri) to deploy personnel to extinguish land and forest fires and to patrol fire-prone areas \citep{inpres11_2015, inpres3_2020}. Under the 2020 instruction, governors and district heads command provincial and district fire task forces, with the provincial or district military commander and police chief as deputy commanders. Fire emergencies therefore draw on the personnel and leadership of the same security forces whose actions conflict data record, and they do so province by province.
+
+\section{Data}
+\label{sec:data}
+
+\paragraph{Fires.} Fire detections come from the NASA VIIRS active fire product (375\,m, Suomi-NPP). I keep vegetation fires with high or nominal confidence. Each detection has a location, date, and fire radiative power (FRP, in megawatts), which measures fire intensity.
+
+\paragraph{Wind.} Monthly 10\,m wind components come from ERA5 reanalysis \citep{hersbach2023era5} on a $0.25^{\circ}$ grid. A district's monthly wind direction is the direction implied by the average wind components over the grid cells it contains, or the nearest cell for small districts. Monthly precipitation and temperature from ERA5 are aggregated in the same way and used as controls.
+
+\paragraph{Conflict.} Conflict events come from the Armed Conflict Location \& Event Data Project (ACLED), from January 2015 to June 2025. I assign each event to the GADM Level-2 district polygon that contains its coordinates rather than using ACLED's district names, which merge cities with the surrounding regencies; all 21,653 events in the sample window are assigned. The main outcome is the monthly count of all events. I also study political violence (riots, violence against civilians, battles, and explosions) and, for the mechanism tests, finer counts by event type, actor, source, and precision.
+
+\paragraph{Panel.} The panel covers the 481 districts that record at least one event, observed in each of 125 months (February 2015 to June 2025), for 60,125 district-months. Conflict is rare: 82.9\% of district-months record no event, and the mean is 0.36 events. Conflict is concentrated in Java, Sumatra, and Papua, while fires are concentrated in Sumatra, Kalimantan, and Papua, so many conflict-prone districts lie near major fire regions without burning heavily themselves.
+
+Table~\ref{tab:sumstats} summarizes the panel, and Figures~\ref{fig:conflictmap} and~\ref{fig:firemap} map the conflict events and fire detections.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary statistics, district-month panel (Feb.\ 2015--Jun.\ 2025)}
+\label{tab:sumstats}
+\begin{tabular}{lcccc}
+\toprule
+Variable & Mean & SD & Zero share & N \\
+\midrule
+$\log(1+\text{FRP})$       & 2.045 & 2.244 & --     & 60{,}125 \\
+events (all)               & 0.360 & 1.298 & 82.9\% & 60{,}125 \\
+pv\_events (political violence) & 0.059 & 0.391 & 96.0\% & 60{,}125 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.85\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Panel covers 481 districts $\times$ 125 months. ``Zero share'' is the fraction of district-month observations with a value of exactly zero.
+\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/conflict_events_map.png}
+\caption{\emph{All} ACLED conflict events recorded in Indonesia, February 2015--June 2025 ($n=21{,}653$). The map shows every recorded event; all of them are assigned to a GADM Level-2 district and enter the district-month panel (Section~\ref{sec:data}).}
+\label{fig:conflictmap}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/wildfire_events_map.png}
+\caption{VIIRS wildfire detections in Indonesia, February 2015--June 2025 ($n=2{,}036{,}003$; vegetation fires only, type=0, confidence h/n). Color indicates $\log(1+\text{FRP})$.}
+\label{fig:firemap}
+\end{figure}
+
+\section{Empirical Strategy}
+\label{sec:empirical}
+
+\paragraph{The upwind measure.} For district $d$ in month $t$, upwind fire activity is
+\[
+Z_{dt} = \sum_{f \in \mathcal{U}_{dt}} \text{FRP}_f,
+\]
+where $\mathcal{U}_{dt}$ contains the fire detections in month $t$ that lie within 300\,km of the district's centroid and within $\pm 45^{\circ}$ of the direction its wind blows from. These are fires whose smoke the wind would carry toward the district. It enters regressions as $\text{logZ}_{dt} = \log(1+Z_{dt})$.
+
+\paragraph{Reduced form.} The main specification is
+\begin{equation}
+y_{dt} = \alpha_d + \gamma_t + \pi_0\, \text{logZ}_{dt} + \pi_1\, \text{logZ}_{d,t-1} + \varepsilon_{dt},
+\label{eq:rf}
+\end{equation}
+where $y_{dt}$ is a conflict count, $\alpha_d$ are district fixed effects, and $\gamma_t$ are year-month fixed effects, which absorb national shocks and seasonality. The lag allows smoke and its consequences to persist into the next month. Standard errors are clustered by province (34 clusters). The coefficient of interest, $\pi_0$, is the effect of wind-borne exposure to upwind fire on conflict. It is identified if, after removing district and year-month means, the month-to-month variation in upwind fire created by the wind is unrelated to the district's own conflict shocks. Because the wind direction that defines ``upwind'' changes from month to month, the measure picks up different fires in different months for the same district.
+
+\paragraph{Threats to identification.} Three threats are most important. First, regional seasonality or regional shocks such as droughts could raise both upwind fire and local conflict; I test this with leads of the instrument, weather controls, and province-by-calendar-month fixed effects. Second, the upwind cone begins at the district centroid, so it includes some fires inside the district, which could have local causes; I rebuild the measure without them. Third, reporting of conflict could itself respond to haze; Section~\ref{sec:mechanisms} tests the predictions of a reporting explanation.
+
+\paragraph{Why not instrument local fire?} Upwind fire strongly predicts a district's own fire intensity (Table~\ref{tab:firststage}; effective $F = 81.3$, \citealp{montielolea2013}), so it could serve as an instrument for local fire. But that IV would require upwind fire to affect conflict only through local fire, which fails if smoke changes behavior, the very mechanism of interest. I therefore treat the reduced form as the main evidence. Section~\ref{sec:pollution} reports an IV in which upwind fire instruments a direct measure of pollution, an exclusion restriction consistent with the proposed mechanism.
+
+\begin{table}[!htbp]
+\centering
+\caption{First stage: instrument relevance}
+\label{tab:firststage}
+\begin{tabular}{lcc}
+\toprule
+ & \multicolumn{2}{c}{Dependent variable: $\text{logFRP}_{dt}$} \\
+\cmidrule(lr){2-3}
+ & Coefficient & SE \\
+\midrule
+$\text{logZ}_{dt}$ (upwind FRP, contemporaneous) & 0.290$^{***}$ & (0.031) \\
+$\text{logZ}_{d,t-1}$ (upwind FRP, lag 1)        & 0.034$^{***}$ & (0.011) \\
+\midrule
+District FE       & Yes \\
+Year-month FE     & Yes \\
+$R^2$ (within)     & 0.128 \\
+Effective $F$ \citep{montielolea2013} & 81.3 \\
+Observations       & 60{,}125 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.85\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Standard errors clustered by province (34 clusters). The effective $F$ is computed from the province-clustered variance of the first-stage coefficients. The first stage of the IV in Table~\ref{tab:active}, which also includes $\text{logFRP}_{d,t-1}$, has effective $F=75.7$. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{minipage}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Upwind fire and conflict}
+
+Table~\ref{tab:rf} reports the reduced form for four outcomes, in the full panel and in the 85 ``conflict-active'' districts that record conflict in at least 30\% of months. In the full panel, all four coefficients are negative but small and insignificant. In the conflict-active districts, a one-log-point increase in upwind FRP reduces all events by 0.026 per district-month ($p=0.002$), 1.9\% of the mean, and the Anderson--Rubin test, which is robust to weak instruments, rejects a zero effect ($p=0.012$). The decline in political violence is smaller in absolute terms and less precisely estimated ($p=0.078$). Within political violence, it comes from riots and violence against civilians.
+
+\begin{table}[!htbp]
+\centering
+\caption{Reduced form: effect of upwind fire on monthly conflict events}
+\label{tab:rf}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & All events & Political violence & Riots and VAC & VAC \\
+\midrule
+\multicolumn{5}{l}{\emph{Full panel (481 districts, 60,125 district-months)}} \\
+$\text{logZ}_{dt}$ & $-0.0024$ & $-0.0008$ & $-0.0008$ & $-0.0007$ \\
+ & (0.0020) & (0.0006) & (0.0006) & (0.0005) \\
+Mean of outcome & 0.360 & 0.059 & & \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Conflict-active districts (85 districts, 10,625 district-months)}} \\
+$\text{logZ}_{dt}$ & $-0.0261^{***}$ & $-0.0072^{*}$ & $-0.0079^{**}$ & $-0.0055^{*}$ \\
+ & (0.0078) & (0.0039) & (0.0037) & (0.0029) \\
+Mean of outcome & 1.398 & 0.220 & 0.167 & 0.072 \\
+Anderson--Rubin $p$ & 0.012 & 0.164 & 0.066 & 0.024 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Coefficient on contemporaneous log upwind FRP from Eq.~\eqref{eq:rf}, which also includes its one-month lag and district and year-month fixed effects. Standard errors clustered by province (34 clusters) in parentheses. VAC is violence against civilians. Conflict-active districts record at least one event in at least 30\% of months. The Anderson--Rubin test is the joint test that both instrument coefficients are zero, for the IV of local fire on the outcome. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{minipage}
+\end{table}
+
+\subsection{Conflict activity and the IV scaling}
+\label{sec:active}
+
+Table~\ref{tab:active} rescales the reduced form into units of local fire intensity, estimating the IV of conflict on the district's own log FRP (instrumented by upwind fire, with its lag as a control) in districts with conflict in at least $\tau$ of months. As Section~\ref{sec:empirical} explains, these coefficients identify the effect of local fire only under an exclusion restriction that the smoke mechanism violates, so I use them for one purpose: to show how the estimate changes as the sample concentrates on districts where conflict is not a near-certain zero. The estimate becomes steadily more negative as $\tau$ rises, from $-0.020$ at 5\% to $-0.187$ at 30\%, and the instrument remains above the conservative critical value of 23.1 throughout.
+
+\begin{table}[!htbp]
+\centering
+\caption{IV estimates by conflict-activity threshold}
+\label{tab:active}
+\begin{tabular}{lccccc}
+\toprule
+Threshold $\tau$ & Districts & Obs. & Zero share & $\beta$(events) & $\beta$(pv\_events) \\
+\midrule
+$\geq 5\%$  & 353 & 44{,}125 & 77.7\% & $-0.0201$ (0.0129) & $-0.0040$ (0.0029) \\
+            &     &          &        & [$p=0.130$] & [$p=0.168$] \\
+$\geq 10\%$ & 264 & 33{,}000 & 72.7\% & $-0.0277$ (0.0178) & $-0.0067$ (0.0044) \\
+            &     &          &        & [$p=0.130$] & [$p=0.143$] \\
+$\geq 20\%$ & 135 & 16{,}875 & 60.0\% & $-0.0772^{**}$ (0.0350) & $-0.0215^{*}$ (0.0117) \\
+            &     &          &        & [$p=0.035$] & [$p=0.075$] \\
+$\geq 30\%$ & 85  & 10{,}625 & 50.5\% & $-0.1870^{***}$ (0.0468) & $-0.0469^{**}$ (0.0221) \\
+            &     &          &        & [$p<0.001$] & [$p=0.042$] \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Each row restricts the sample to districts with at least one conflict event in $\geq \tau$ of the 125 sample months, and re-estimates the IV-1/IV-2 distributed-lag specifications (coefficient on contemporaneous $\text{logFRP}_{dt}$ reported; lag coefficients omitted). Effective first-stage $F$-statistics \citep{montielolea2013} range from 26.4 (at $\tau=30\%$) to 60.5 (at $\tau=5\%$), all above the conservative 5\% critical value of 23.1. Standard errors clustered by province in parentheses. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{minipage}
+\end{table}
+
+The 30\% threshold, which leaves 85 districts and halves the share of zero district-months, is the one used throughout the paper. Because these districts are selected on the outcome, the next subsection replaces the cutoff with a measure of conflict history from before the estimation window.
+
+\subsection{Is the conflict-active cutoff driving the result?}
+\label{sec:propensity}
+
+The 30\% cutoff was not chosen in advance and is measured over the same months used for estimation. To avoid both problems, I measure each district's conflict history before the estimation window, as the number of months in 2015--2017 with any ACLED event, and estimate the reduced form on 2018--2025 separately for districts with 0, 1, 2--5, and 6 or more such months. As a second measure that keeps the full sample, I compute each district-year's conflict propensity from all \emph{other} years and group districts into quintiles.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/conflict_propensity_bins.png}
+\caption{Reduced-form effect of upwind fire by prior conflict propensity. Each point is the coefficient on contemporaneous log upwind FRP, estimated separately for each group, with 95\% confidence intervals from province-clustered standard errors. Left: districts grouped by months with any event in 2015--2017, estimated on 2018--2025. Right: quintiles of leave-one-year-out conflict propensity, estimated on 2015--2025.}
+\label{fig:propensity}
+\end{figure}
+
+Figure~\ref{fig:propensity} shows a gradient rather than a threshold. The effect is close to zero in districts with no or one month of prior conflict ($+0.003$), turns negative for two to five months ($-0.015$, $p=0.14$), and is largest for the 41 districts with six or more ($-0.040$, $p=0.037$). The leave-one-year-out quintiles give the same picture. A Poisson version of the same regression, which estimates proportional effects, finds no gradient: the effect is about $-1\%$ per log point regardless of prior conflict (interaction $p=0.60$). Upwind fire therefore appears to reduce conflict by a similar small percentage everywhere, which is detectable in event counts only where conflict is common. This explains the full-sample null without a mechanism specific to conflict-prone districts.
+
+\subsection{Robustness}
+\label{sec:robustness}
+
+Table~\ref{tab:robust} reports the all-events reduced form in the conflict-active districts under the main robustness checks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Robustness of the reduced form, all events, conflict-active districts}
+\label{tab:robust}
+\small
+\begin{tabular}{lccc}
+\toprule
+Specification & Districts & Coefficient on $\text{logZ}_{dt}$ & $p$-value \\
+\midrule
+Baseline & 85 & $-0.0261$ & 0.002 \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Regional seasonality and weather}} \\
+\quad + one-month lead of the instrument & 85 & $-0.0256$ & 0.001 \\
+\quad\quad lead coefficient & & $-0.0002$ & 0.985 \\
+\quad + precipitation and temperature (and lags) & 85 & $-0.0262$ & 0.002 \\
+\quad + weather and province $\times$ calendar-month FE & 85 & $-0.0262$ & 0.013 \\
+\quad + province $\times$ year-month FE & 85 & $-0.0277$ & 0.190 \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Measurement and sample}} \\
+\quad Instrument excludes fires inside the district & 85 & $-0.0294$ & 0.004 \\
+\quad 2018--2025 only & 85 & $-0.0362$ & 0.003 \\
+\quad 2018--2025, districts re-selected on 2018--2025 & 117 & $-0.0303$ & 0.002 \\
+\quad Excluding Papua and Papua Barat & 70 & $-0.0200$ & 0.041 \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Placebo}} \\
+\quad Upwind fire of a random district $\geq 500$\,km away & 85 & $+0.0023$ & 0.802 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Each row reports the coefficient on contemporaneous log upwind FRP in Eq.~\eqref{eq:rf} with all events as the outcome, modified as indicated; the ``lead coefficient'' row reports the coefficient on next month's upwind FRP, and the placebo row the coefficient on the distant district's upwind FRP. District and year-month fixed effects in all rows; standard errors clustered by province.
+\end{minipage}
+\end{table}
+
+\paragraph{Regional shocks.} If upwind fire captured regional seasonal trends, next month's upwind fire would also predict this month's conflict. It does not (lead coefficient $-0.0002$, $p=0.985$). Drought raises fire activity and could affect conflict through income, but controlling for district precipitation and temperature leaves the estimate unchanged, although upwind fire is clearly related to rainfall (correlation $-0.36$). Adding province-by-calendar-month fixed effects, which absorb each province's seasonal fire cycle, on top of the weather controls also leaves it unchanged. Province-by-year-month fixed effects, which absorb any shock common to a province in a given month, leave the point estimate almost identical but remove most of the variation, so it is no longer significant. This check cannot rule out province-wide shocks, but the stable point estimate is reassuring.
+
+\paragraph{Own fires, coverage, and Papua.} Fires inside the district account for 4.9\% of upwind FRP; excluding them leaves the estimate unchanged, so the result does not come from local burning. ACLED's coverage of Indonesia roughly triples in 2018, and restricting to 2018--2025 strengthens the result. Papua contains 15 of the 85 conflict-active districts and an active separatist insurgency, and accounts for 62\% of events carried out by state forces. Excluding it shrinks the estimate to $-0.020$ ($p=0.041$; Anderson--Rubin $p=0.081$), so Papua contributes to the headline result, but the mechanism results below hold without it.
+
+\paragraph{Inference.} The all-events result remains significant at the 5\% level when the IV of local fire is estimated with Conley standard errors that allow spatial correlation across province boundaries ($p \approx 0.03$), and the reduced form remains significant after a false-discovery-rate correction across the four outcomes in Table~\ref{tab:rf} (sharpened $q=0.009$; \citealp{anderson2008multiple}). Table~\ref{tab:ar} reports Anderson--Rubin tests, which remain valid when the instrument is weak, across the specifications in which the first stage weakens. They confirm the all-events result in every specification except province $\times$ year-month fixed effects, and violence against civilians at baseline and with weather controls, but they are less favorable to political violence and Riots/VAC. I therefore treat the all-events and violence-against-civilians results as robust and the political-violence result as suggestive.
+
+\begin{table}[!htbp]
+\centering
+\caption{Anderson--Rubin $p$-values, $\tau \geq 30\%$ conflict-active sample}
+\label{tab:ar}
+\begin{tabular}{lccccc}
+\toprule
+Specification & Effective $F$ & events & pv\_events & Riots/VAC & VAC \\
+\midrule
+Baseline                                         & 26.4 & 0.012 & 0.164 & 0.066 & 0.024 \\
++ Weather controls                               & 15.6 & 0.006 & 0.157 & 0.063 & 0.034 \\
++ Weather, prov.\ $\times$ cal.-month FE         & 7.1  & 0.029 & 0.067 & 0.045 & 0.060 \\
+Province $\times$ year-month FE                  & 1.9  & 0.383 & 0.101 & 0.116 & 0.241 \\
+Instrument excludes own-district fires           & 9.5  & 0.023 & 0.054 & 0.019 & 0.007 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Each cell is the AR $p$-value for the null that instrumented $\text{logFRP}_{dt}$ has no effect, in the distributed-lag specification with $\text{logFRP}_{d,t-1}$ as a control. VAC is violence against civilians. The last row replaces the instrument with the version that excludes fires inside the district's own polygon (Table~\ref{tab:robust}).
+\end{minipage}
+\end{table}
+
+\paragraph{Weather, spatial correlation, and timing.} Table~\ref{tab:weather} reports the weather-control specifications in full. Precipitation lowers fire intensity in the same and the following month and temperature raises it, so the first stage weakens when weather is controlled for (effective $F$ falls from 26.4 to 15.6) and the IV coefficients grow. The reduced form, however, is unchanged for every outcome, and with province-by-calendar-month fixed effects added the political-violence, Riots/VAC, and violence-against-civilians reduced forms become larger and significant at the 5\% level. Table~\ref{tab:conley} reports Conley standard errors at cutoffs of 100, 200, and 400\,km. They are 1.2 to 3.3 times larger than the province-clustered errors, consistent with spatial correlation that crosses province boundaries, but the all-events, Riots/VAC, and violence-against-civilians results remain significant at the 5\% level at every cutoff; political violence and protests do not. Table~\ref{tab:idchecks} reports the lead placebo and the 2018--2025 sample in full, including the full panel, where the Anderson--Rubin test rejects a zero effect in 2018--2025 ($p=0.048$) even though the 2SLS estimate is imprecise.
+
+\begin{table}[!htbp]
+\centering
+\caption{Local weather controls}
+\label{tab:weather}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{$\tau \geq 30\%$ conflict-active} & Full panel \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+ & Baseline & + Weather & + Weather, & + Weather \\
+ & & & prov.\ $\times$ cal.-month FE & \\
+\midrule
+\multicolumn{5}{l}{\emph{Reduced form: coefficient on upwind FRP}} \\
+events             & $-0.0261^{***}$ [$p=0.002$] & $-0.0262^{***}$ [$p=0.002$] & $-0.0262^{**}$ [$p=0.013$] & $-0.0034$ [$p=0.134$] \\
+pv\_events         & $-0.0072^{*}$ [$p=0.078$] & $-0.0078^{*}$ [$p=0.063$] & $-0.0116^{**}$ [$p=0.035$] & $-0.0009$ [$p=0.138$] \\
+Riots/VAC          & $-0.0079^{**}$ [$p=0.039$] & $-0.0081^{**}$ [$p=0.041$] & $-0.0106^{**}$ [$p=0.026$] & $-0.0008$ [$p=0.173$] \\
+Violence against civilians & $-0.0055^{*}$ [$p=0.068$] & $-0.0051^{*}$ [$p=0.051$] & $-0.0068^{**}$ [$p=0.024$] & $-0.0006$ [$p=0.113$] \\
+\midrule
+\multicolumn{5}{l}{\emph{IV: coefficient on instrumented $\text{logFRP}_{dt}$}} \\
+events             & $-0.1870^{***}$ [$p<0.001$] & $-0.2579^{***}$ [$p=0.001$] & $-0.3005$ & $-0.0170$ [$p=0.182$] \\
+pv\_events         & $-0.0469^{**}$ [$p=0.042$] & $-0.0725^{**}$ [$p=0.013$] & $-0.1244$ & $-0.0046$ [$p=0.163$] \\
+Riots/VAC          & $-0.0514^{**}$ [$p=0.017$] & $-0.0747^{***}$ [$p=0.007$] & $-0.1089$ & $-0.0044$ [$p=0.207$] \\
+Violence against civilians & $-0.0366^{**}$ [$p=0.026$] & $-0.0479^{***}$ [$p=0.008$] & $-0.0710$ & $-0.0031^{*}$ [$p=0.099$] \\
+\midrule
+Effective $F$      & 26.4 & 15.6 & 7.1 & 69.7 \\
+Anderson--Rubin $p$, events & 0.012 & 0.006 & 0.029 & -- \\
+Observations       & 10{,}625 & 10{,}625 & 10{,}625 & 60{,}125 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Weather controls are district-month total precipitation and 2\,m temperature from ERA5, each with a one-month lag, included in both stages and in the reduced form. The reduced form regresses the outcome on the contemporaneous and lagged instrument; the coefficient on the contemporaneous term is reported. IV specifications are the distributed-lag model (IV-1/IV-2), with $\text{logFRP}_{d,t-1}$ as a control. All specifications include district and year-month fixed effects. Standard errors clustered by province. In the third column the first stage is weak (effective $F = 7.1$), so IV coefficients are reported without $p$-values; the Anderson--Rubin $p$-value is valid regardless of instrument strength. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Conley spatial-correlation standard errors, $\tau \geq 30\%$ conflict-active sample}
+\label{tab:conley}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Outcome & Coef.\ ($\text{logFRP}_{dt}$) & Cluster SE (province) & \multicolumn{3}{c}{Conley SE by cutoff} \\
+ & & & 100\,km & 200\,km & 400\,km \\
+\midrule
+events             & $-0.1870$ & 0.0468 [$p<0.001$] & 0.0872 [$p=0.032$] & 0.0883 [$p=0.034$] & 0.0879 [$p=0.033$] \\
+pv\_events         & $-0.0469$ & 0.0221 [$p=0.042$] & 0.0395 [$p=0.235$] & 0.0410 [$p=0.253$] & 0.0416 [$p=0.260$] \\
+Riots/VAC          & $-0.0514$ & 0.0203 [$p=0.017$] & 0.0257 [$p=0.045$] & 0.0252 [$p=0.041$] & 0.0255 [$p=0.043$] \\
+Battles/Explosions & $+0.0046$ & 0.0072 [$p=0.529$] & 0.0223 [$p=0.838$] & 0.0237 [$p=0.847$] & 0.0237 [$p=0.847$] \\
+Protests           & $-0.1229$ & 0.0447 [$p=0.010$] & 0.0754 [$p=0.103$] & 0.0760 [$p=0.106$] & 0.0763 [$p=0.107$] \\
+Violence against civilians & $-0.0366$ & 0.0157 [$p=0.026$] & 0.0186 [$p=0.049$] & 0.0183 [$p=0.045$] & 0.0183 [$p=0.046$] \\
+\bottomrule
+\end{tabular}%
+}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Coefficients are identical across columns by construction (Conley correction affects only standard errors, not point estimates). Coefficients are from the IV of conflict on instrumented local log FRP at $\tau \geq 30\%$ (Table~\ref{tab:active}), estimated separately for each outcome. Conley $p$-values computed from a normal approximation. $N = 10{,}625$ for all rows.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Lead placebo and 2018--2025 sample, reduced form for all events}
+\label{tab:idchecks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Specification & Districts & Effective $F$ & Reduced form & Lead of instrument & Anderson--Rubin $p$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Lead placebo}} \\
+Full panel                   & 481 & -- & $-0.0028$ [0.134] & $+0.0012$ [0.693] & -- \\
+$\tau \geq 30\%$             & 85  & -- & $-0.0256^{***}$ [0.001] & $-0.0002$ [0.985] & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{2018--2025 only}} \\
+Full panel                                  & 481 & 69.2 & $-0.0059^{*}$ [0.079] & -- & 0.048 \\
+$\tau \geq 30\%$, paper's districts         & 85  & 25.5 & $-0.0362^{***}$ [0.003] & -- & 0.015 \\
+$\tau \geq 30\%$, re-selected on 2018--2025 & 117 & 35.4 & $-0.0303^{***}$ [0.002] & -- & 0.017 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Reduced-form coefficient on contemporaneous log upwind FRP (conventional $p$-value in brackets), from regressions of monthly events on contemporaneous and lagged log upwind FRP, with the one-month lead added in the top panel. Effective $F$ and Anderson--Rubin $p$-values refer to the distributed-lag IV for log FRP. District and year-month fixed effects; standard errors clustered by province.
+\end{minipage}
+\end{table}
+
+
+
+
+
+\section{Mechanisms}
+\label{sec:mechanisms}
+
+\subsection{Which events decline?}
+
+Three explanations make different predictions about which events decline. \emph{Avoidance}: haze keeps people indoors, so protests and other crowd events should fall most. \emph{State-capacity diversion}: security forces are redeployed to fire response, so events carried out by state forces should fall most. \emph{Reporting}: haze or fire coverage crowds out conflict reporting, so events reported by local sources and events located or dated imprecisely should fall most, and fatal events, which are hard to miss, should fall least. Because the outcomes differ greatly in frequency, Table~\ref{tab:mechanisms} reports Poisson (PPML) estimates of Eq.~\eqref{eq:rf}, whose coefficients are proportional effects and comparable across outcomes.
+
+\begin{table}[htbp]
+\centering
+\caption{Mechanisms: reduced-form effect of upwind fire by event type, actor and reporting source (conflict-active districts)}
+\label{tab:mechanisms}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Outcome (district-month count) & Mean & PPML coef. (SE) & PPML $p$ & OLS, \% of mean \\
+\midrule
+All events & 1.398 & $-0.013$ (0.006) & 0.030 & $-1.9$ \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Event type}} \\
+\quad Peaceful protests & 1.077 & $-0.014$ (0.006) & 0.017 & $-1.8$ \\
+\quad Protests with state intervention & 0.061 & $+0.033$ (0.044) & 0.453 & $+3.8$ \\
+\quad Riots & 0.095 & $-0.012$ (0.021) & 0.565 & $-2.6$ \\
+\quad Violence against civilians & 0.072 & $-0.067$ (0.016) & $<0.001$ & $-7.6$ \\
+\quad Battles & 0.044 & $-0.024$ (0.017) & 0.172 & $+0.5$ \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Actor}} \\
+\quad Carried out by state forces & 0.068 & $-0.063$ (0.017) & $<0.001$ & $-8.4$ \\
+\quad Violence against civilians by state forces & 0.043 & $-0.075$ (0.019) & $<0.001$ & $-8.1$ \\
+\quad Violence against civilians by non-state actors & 0.029 & $-0.073$ (0.028) & 0.008 & $-6.8$ \\
+\quad Non-state violence (riots, VAC, battles) & 0.164 & $-0.010$ (0.016) & 0.513 & $-2.4$ \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Reporting}} \\
+\quad National sources & 1.234 & $-0.011$ (0.006) & 0.096 & $-1.5$ \\
+\quad Local or subnational sources & 0.148 & $-0.025$ (0.020) & 0.210 & $-3.8$ \\
+\quad Precisely located and dated & 1.325 & $-0.014$ (0.007) & 0.059 & $-2.0$ \\
+\quad Imprecisely located or dated & 0.072 & $+0.001$ (0.030) & 0.962 & $+0.7$ \\
+\quad Fatal events & 0.056 & $-0.052$ (0.019) & 0.007 & $-3.8$ \\
+\bottomrule
+\end{tabular}}
+\begin{minipage}{0.95\textwidth}
+\footnotesize \textit{Notes:} Reduced form with log upwind FRP and its one-month lag, district and year-month fixed effects, and standard errors clustered by province; 85 conflict-active districts. Coefficients are on contemporaneous log upwind FRP. PPML drops districts with no events of the given type. ``Carried out by state forces'' means ACLED's primary actor (\texttt{actor1}) is a state force, i.e.\ police or military; ACLED records which side carried out the event, not which side started an interaction, and in protests with state intervention the primary actor is the protesters. Local or subnational sources include ACLED source scales other than ``National''. Imprecise events have geographic or time precision codes above 1.
+\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/mechanisms_coefplot.png}
+\caption{Proportional (PPML) effects of upwind fire on conflict outcomes in conflict-active districts, with 95\% confidence intervals. See Table~\ref{tab:mechanisms} for definitions.}
+\label{fig:mechanisms}
+\end{figure}
+
+The largest proportional declines are in events carried out by state forces ($-6.3\%$ per log point, $p<0.001$) and in violence against civilians ($-6.7\%$), about five times the decline in peaceful protests ($-1.4\%$, $p=0.017$). Protests account for most of the decline in the \emph{number} of events only because they are by far the most common event type. Non-state violence as a whole does not decline. Violence against civilians by non-state actors, mostly armed groups in Papua, falls by a similar percentage to that by state forces, but this decline is confined to Papua and disappears when Papua is excluded ($p=0.50$). Avoidance receives some support: in levels, the protest decline is concentrated in cities (the interaction with a \emph{kota} indicator is $-0.033$, $p=0.014$), although in proportional terms it does not differ detectably between cities and rural districts. The reporting explanation fits poorly: events from national sources fall in proportion to all events, imprecisely recorded events do not fall at all, and fatal events, the least likely to go unreported, fall by 5\% per log point, four times as much as all events. Finally, conflict is not merely postponed: adding two further monthly lags of upwind fire, every lag coefficient for all events is negative, and the four-month cumulative effect ($-0.037$, $p=0.030$) is larger than the contemporaneous effect alone.
+
+\subsection{Smoke or fire response?}
+\label{sec:province}
+
+The test above leaves a gap. Upwind fire often burns in other districts, so it is not obvious why it should draw on the security forces of the district that receives the smoke. Indonesia's fire-response arrangements suggest a sharper test. Because fire task forces are organized by province, fires in a district's own province draw on its security forces, while fires in another province reach it only as smoke. If the decline in state violence reflects the diversion of security forces, it should respond mainly to same-province fire; if it reflects smoke, the source province should not matter.
+
+I split each upwind fire's FRP into a same-province and an other-province component according to where it burns. Same-province fires account for 54\% of upwind FRP, and the two components are only weakly correlated (0.23), so their effects can be estimated separately. Table~\ref{tab:province} reports the reduced form with both components.
+
+\begin{table}[!htbp]
+\centering
+\caption{Same-province and other-province upwind fire (conflict-active districts, PPML)}
+\label{tab:province}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Same-province & Other-province & Equality \\
+Outcome & coef. (SE) & coef. (SE) & $p$-value \\
+\midrule
+All events & $-0.004$ (0.008) & $-0.013^{**}$ (0.005) & 0.347 \\
+Peaceful protests & $-0.003$ (0.007) & $-0.018^{***}$ (0.005) & 0.078 \\
+Carried out by state forces & $-0.045^{***}$ (0.017) & $-0.038$ (0.043) & 0.880 \\
+Violence against civilians & $-0.064^{***}$ (0.016) & $-0.028$ (0.035) & 0.363 \\
+VAC by state forces & $-0.068^{***}$ (0.017) & $-0.048$ (0.047) & 0.702 \\
+Non-state violence & $-0.001$ (0.025) & $+0.005$ (0.019) & 0.875 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Poisson reduced form with log same-province and log other-province upwind FRP and the one-month lag of each; coefficients on the contemporaneous components. ``Equality'' tests that the two coefficients are equal. District and year-month fixed effects; standard errors clustered by province. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{minipage}
+\end{table}
+
+The two kinds of event respond to different fires. The decline in protests comes from other-province fire ($-1.8\%$ per log point, $p=0.001$), while same-province fire has no detectable effect on protests; the difference is marginally significant ($p=0.078$). Because fires in another province cannot draw on the district's security forces, this decline is best explained by the smoke itself. Events carried out by state forces fall significantly only with same-province fire ($-4.5\%$, $p=0.009$), as does violence against civilians by state forces ($-6.8\%$, $p<0.001$). The other-province estimates are similar in size but imprecise, so I cannot reject equal effects. Outside Papua, both patterns remain: protests still respond to other-province fire ($-1.7\%$, $p=0.002$), and state-force events fall by a larger percentage ($-10.0\%$, $p=0.006$), mainly with same-province fire ($-6.9\%$, $p=0.055$, against $-2.8\%$, $p=0.51$ for other-province fire).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/province_split_coefplot.png}
+\caption{Proportional (PPML) effects of same-province and other-province upwind fire in conflict-active districts, with 95\% confidence intervals.}
+\label{fig:province}
+\end{figure}
+
+Table~\ref{tab:papua} reports these estimates with and without Papua. Outside Papua, the protest decline still comes from other-province fire, the decline in state-force events and in violence against civilians by state forces is larger in proportional terms and again concentrated in same-province fire, and the decline in violence against civilians by non-state actors disappears. These estimates rest on few events outside Papua (213 events carried out by state forces), so they are imprecise.
+
+\begin{table}[htbp]
+\centering
+\caption{Reduced form excluding Papua (conflict-active districts)}
+\label{tab:papua}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{All 85 conflict-active districts} & \multicolumn{3}{c}{Excluding Papua (70 districts)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Outcome & OLS (SE) & PPML (SE) & PPML same / other prov. & OLS (SE) & PPML (SE) & PPML same / other prov. \\
+\midrule
+All events & $-0.026^{***}$ (0.008) & $-0.013^{**}$ (0.006) & $-0.004$ / $-0.013^{**}$ & $-0.020^{**}$ (0.009) & $-0.008$ (0.007) & $+0.003$ / $-0.014^{***}$ \\
+Peaceful protests & $-0.019^{***}$ (0.006) & $-0.014^{**}$ (0.006) & $-0.003$ / $-0.018^{***}$ & $-0.017^{*}$ (0.009) & $-0.011$ (0.007) & $+0.001$ / $-0.017^{***}$ \\
+Carried out by state forces & $-0.006^{**}$ (0.003) & $-0.063^{***}$ (0.017) & $-0.045^{***}$ / $-0.038$ & $-0.004^{**}$ (0.002) & $-0.100^{***}$ (0.037) & $-0.069^{*}$ / $-0.029$ \\
+Violence against civilians & $-0.006^{*}$ (0.003) & $-0.067^{***}$ (0.016) & $-0.064^{***}$ / $-0.028$ & $-0.003$ (0.002) & $-0.106^{**}$ (0.052) & $-0.096^{*}$ / $-0.027$ \\
+VAC by state forces & $-0.004^{*}$ (0.002) & $-0.075^{***}$ (0.019) & $-0.068^{***}$ / $-0.048$ & $-0.003^{*}$ (0.002) & $-0.123^{**}$ (0.050) & $-0.121^{**}$ / $-0.054$ \\
+VAC by non-state actors & $-0.002$ (0.001) & $-0.073^{***}$ (0.028) & $-0.073^{**}$ / $+0.001$ & $-0.001$ (0.001) & $-0.055$ (0.082) & $-0.033$ / $+0.014$ \\
+Non-state violence & $-0.004$ (0.003) & $-0.010$ (0.016) & $-0.001$ / $+0.005$ & $-0.001$ (0.002) & $+0.013$ (0.016) & $+0.035$ / $-0.008$ \\
+\bottomrule
+\end{tabular}}
+\begin{minipage}{0.95\textwidth}
+\footnotesize \textit{Notes:} Reduced form as in Table~\ref{tab:mechanisms}; the same/other-province columns are from the specification in Table~\ref{tab:province}. Papua comprises GADM provinces Papua and Papua Barat. Standard errors clustered by province. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{minipage}
+\end{table}
+
+Two caveats apply. Same-province fires are on average closer to the district, so the contrast is partly between near and far fires, and the data are too collinear to separate the two. And during the largest fires, security forces from neighboring provinces may also be deployed, which would blur the contrast. With these caveats, the evidence suggests two channels: smoke reduces protests, and the diversion of security forces to fire response plausibly reduces state violence. The evidence for the first channel is firmer.
+
+\section{Instrumenting Pollution Directly}
+\label{sec:pollution}
+
+If smoke is a channel, upwind fire should raise measured pollution, and pollution should reduce conflict. I use monthly surface PM2.5 from the MERRA-2 aerosol reanalysis \citep{gelaro2017merra}, constructed following \citet{buchard2016}, and instrument log PM2.5 with log upwind FRP and its lag. This IV assumes that upwind fire affects conflict only through the pollution it carries, which is the mechanism under study.
+
+Table~\ref{tab:pollution} reports the results. Upwind fire strongly predicts PM2.5 (effective $F = 41.1$ in the full panel and 25.7 in conflict-active districts). In conflict-active districts, instrumented PM2.5 reduces conflict events ($-1.23$, Anderson--Rubin $p=0.004$): a 10\% increase in PM2.5 reduces events by about 8\% of the mean. The estimate changes little when the district's own fire intensity is controlled for ($-1.07$, Anderson--Rubin $p=0.023$), so it does not reflect local burning.
+
+\begin{table}[!htbp]
+\centering
+\caption{Instrumenting surface PM2.5 with upwind fire}
+\label{tab:pollution}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & Full panel & $\tau \geq 30\%$ & $\tau \geq 30\%$, 2018+ & $\tau \geq 30\%$, + own fire \\
+\midrule
+All events                 & $-0.079$ [0.304; AR 0.074] & $-1.227^{***}$ [0.005; AR 0.004] & $-1.683^{***}$ [0.005; AR 0.005] & $-1.071^{**}$ [0.025; AR 0.023] \\
+Political violence         & $-0.023$ [0.277; AR 0.021] & $-0.339^{*}$ [0.062; AR 0.154] & $-0.529^{*}$ [0.064; AR 0.108] & $-0.394$ [0.128; AR 0.169] \\
+Riots/VAC                  & $-0.026$ [0.242; AR 0.027] & $-0.372^{**}$ [0.032; AR 0.086] & $-0.491^{**}$ [0.031; AR 0.063] & $-0.430^{*}$ [0.083; AR 0.083] \\
+Violence against civilians & $-0.023$ [0.147; AR 0.058] & $-0.258^{*}$ [0.051; AR 0.036] & $-0.348^{*}$ [0.054; AR 0.008] & $-0.306^{*}$ [0.087; AR 0.029] \\
+\midrule
+First stage (log upwind FRP) & $0.028^{***}$ & $0.021^{***}$ & $0.020^{***}$ & $0.019^{***}$ \\
+Effective $F$ & 41.1 & 25.7 & 19.3 & 25.7 \\
+Districts & 481 & 85 & 85 & 85 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{minipage}{0.95\textwidth}
+\vspace{4pt}
+\footnotesize \emph{Notes:} Each cell reports the 2SLS coefficient on instrumented log PM2.5 (MERRA-2) in a regression of monthly event counts on log PM2.5 and its lag, with log PM2.5 instrumented by contemporaneous and lagged log upwind FRP; brackets give the conventional $p$-value and the Anderson--Rubin $p$-value. The last column adds the district's own log FRP and its lag as controls. District and year-month fixed effects; standard errors clustered by province. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{minipage}
+\end{table}
+
+Two limitations keep this from being conclusive. MERRA-2 is a model whose fire emissions are derived from satellite fire detections, so part of its first stage may be mechanical. And satellite-observed aerosol optical depth from MODIS MAIAC does not respond detectably to upwind fire (effective $F = 4.2$ in conflict-active districts), plausibly because clouds and thick smoke remove the haziest days from the satellite record. I therefore treat the pollution IV as suggestive of a pollution channel, not as confirmation of it.
+
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+
+Wind-borne exposure to fire reduces conflict in Indonesia. The effect is a small percentage decline that is measurable where conflict is common, and it is robust to excluding local fires, to weather controls, to leads of the instrument, and to restricting to the years with better conflict coverage. The pattern of declines points to two channels. Protests fall with smoke from fires in other provinces, which suggests that smoke itself discourages collective action. Events carried out by security forces fall about five times as much as protests in proportional terms, and mainly with fires in the district's own province, which is consistent with the diversion of security forces to fire response.
+
+The negative sign contrasts with two literatures. Climate shocks usually increase conflict through income and resource scarcity \citep{hsiang2013quantifying, burkehsiangmiguel2015}, and pollution usually increases individual crime \citep{herrnstadt2021, bondyrothsager2020, burkhardt2019}. The difference is plausibly one of horizon and outcome. Haze is an acute shock that operates through logistics, keeping people indoors and keeping security forces busy, rather than a persistent shock to income. And the events in conflict data are collective or organized acts that depend on coordination and on the operational capacity of the security forces, unlike the individual acts studied in the pollution-crime literature. Pollution could raise individual irritability while reducing organized contention.
+
+The two channels also fit the disaster literature in political science. \citet{nelrigharts2008} and \citet{woodwright2016} argue that disasters weaken state capacity and so create openings for violence, and governments then escalate repression. The fires studied here are different: they recur every year, rarely threaten the government's hold on power, and are met by a standing response that draws security forces into firefighting and patrols. In that setting, the diversion of state capacity may reduce routine security operations, and with them violent contact with civilians, without creating the openings for dissent that prompt repression after catastrophic disasters. This is consistent with \citet{slettebak2012}, who finds that climate-related disasters lower the risk of civil conflict, and with evidence from London that the location of police deployments changes the outcomes they affect \citep{dracamachinwitt2011}.
+
+The results also suggest how the effect could be measured more directly. If security forces are diverted, the decline in state violence should be largest where and when fire-response deployments are largest, which records from Indonesia's national disaster management agency (BNPB) or provincial fire task forces could show. If smoke discourages protest directly, the decline should be concentrated on the haziest days, which daily satellite or ground-monitor pollution matched to ACLED's daily event dates could show. Both tests would sharpen the distinction between the two channels that the province comparison can only suggest.
+
+Several limitations remain. The effect is measured where conflict is frequent and is weaker without Papua. Province-wide shocks cannot be ruled out, because province-by-year-month fixed effects leave too little variation. The state-capacity channel is inferred from the composition of conflict events rather than from observed deployments, and the pollution channel is not yet confirmed with observed pollution. Records of police and military participation in fire response, daily matching of satellite or ground-monitor pollution to conflict events, and replication in other fire-prone countries such as Brazil would sharpen these conclusions.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
