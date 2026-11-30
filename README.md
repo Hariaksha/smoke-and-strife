@@ -1,8 +1,8 @@
-# Smoke and Strife: Wildfire Exposure and Social Conflict in Indonesia
+# Smoke and Strife: Fire Exposure and Social Conflict in Indonesia
 
 Research project estimating the causal effect of wildfire-driven air pollution on social conflict in Indonesia, using a wind-direction instrument to isolate exogenous variation in local smoke exposure.
 
-The current draft working paper is in this repository: [`paper/main.pdf`](paper/main.pdf) ([source](paper/main.tex)).
+The current draft working paper is in this repository: [`paper/main.pdf`](paper/main.pdf) ([source](paper/main.tex)). Shorter writing-sample versions, built around the reduced form, are in `paper/writing-sample-N.pdf`, where N is the page count (24, 15 and 9).
 
 ---
 
@@ -17,12 +17,12 @@ Local fire activity is plausibly endogenous to local conflict: land disputes, we
 ## Headline Findings
 
 - **Full sample** (481 districts, Feb. 2015–Jun. 2025): no robust average effect of upwind fire on conflict counts in the baseline specification.
-- **Conflict-active districts** (conflict in ≥30% of months): more upwind fire reduces monthly conflict events (reduced form −0.026, p = 0.002). The result is unchanged when fires inside the district are excluded from the instrument or when local rainfall and temperature are controlled for, and it survives Conley standard errors and the weak-instrument-robust Anderson–Rubin test.
+- **Conflict-active districts** (conflict in ≥30% of months): more upwind fire reduces monthly conflict events (reduced form −0.026, p = 0.002). The result is similar (−0.029) when fires inside the district are excluded from the instrument or when local rainfall and temperature are controlled for, and it survives Conley standard errors and the weak-instrument-robust Anderson–Rubin test.
 - **Pollution directly:** instrumenting MERRA-2 surface PM2.5 with upwind fire, a 10% increase in PM2.5 reduces conflict events in conflict-active districts by about 8% of the mean (Anderson–Rubin p = 0.004), with or without controls for the district's own fires. The first stage is strong (effective F = 41 in the full panel, 26 in the conflict-active subsample). A check restricted to districts containing their own MERRA-2 grid point is uninformative, because only 25 conflict-active districts qualify; the reduced form is equally imprecise there, so the loss of precision reflects the smaller sample rather than the pollution measure.
 - **Observed pollution does not confirm the first stage:** satellite aerosol optical depth from MODIS MAIAC (5 km) does not respond detectably to upwind fire (effective F 2–9), while MERRA-2 does on the same district-months. Likely reasons are that clouds and thick smoke remove the haziest days from the satellite record, and that MERRA-2's fire emissions are built from satellite fire detections. The pollution IV is therefore treated as suggestive of a pollution channel, and the reduced form remains the primary evidence.
 - **Not an artifact of the 30% cutoff:** using conflict propensity measured in 2015–2017, before the estimation window, the effect is near zero in districts with no prior conflict and grows steadily with prior conflict. In proportional (Poisson) terms the effect does not vary detectably with propensity, which suggests a similar small percentage effect everywhere that is only measurable where conflict is common.
 - **Identification checks:** next month's upwind fire does not predict this month's conflict (lead coefficient p = 0.985); the results strengthen on 2018–2025, after ACLED's Indonesia coverage expands; and the all-events result survives a false-discovery-rate correction across the four outcomes.
-- **Mechanisms:** the evidence points to two channels. Protests fall with smoke from fires in *other* provinces, which cannot draw on local security forces, consistent with a direct effect of smoke. Events carried out by state security forces fall about five times as much as protests in proportional terms, and significantly only with fires in the district's *own* province, whose fire task force the same forces staff (though this contrast is not statistically decisive). Fatal events fall more than other events, which argues against a reporting explanation, and conflict does not rebound in the following months.
+- **Mechanisms:** the evidence points to two channels. Protests fall with smoke from fires in *other* provinces, which cannot draw on local security forces, consistent with a direct effect of smoke. Events carried out by state security forces fall about four and a half times as much as protests in proportional terms, and significantly only with fires in the district's *own* province, whose fire task force the same forces staff (though this contrast is not statistically decisive). Fatal events fall more than other events, which argues against a reporting explanation, and conflict does not rebound in the following months.
 - **Papua:** Papua contributes to the headline estimate (excluding it, the all-events reduced form is −0.020, p = 0.041, Anderson–Rubin p = 0.08), but both mechanism channels hold outside Papua. The decline in non-state violence against civilians is confined to Papua.
 - **Event types:** violence against civilians, most often committed by state security forces, is the most robust component. Political violence and Riots/VAC are suggestive only, since they weaken under the Anderson–Rubin test. Protests account for most of the decline in all events but do not survive the stricter checks.
 - No robust evidence that fire exposure affects conflict-related **fatalities**.
@@ -57,7 +57,7 @@ See the Data Availability Statement in the paper for details on reconstructing t
 
 ```text
 climate-conflict/
-├── paper/             # Working paper (main.tex is the current draft), references.bib, figures/
+├── paper/             # Working paper (main.tex), writing samples (writing-sample-N), references.bib, figures/
 ├── analysis/          # Jupyter notebooks (see below) and output/ (result tables and figures)
 ├── data/              # Raw and processed datasets (administrative, climate, pollution, unrest, wellbeing)
 ├── literature/        # Background papers cited in the project, plus lit-review.xlsx (annotated source list)
@@ -70,7 +70,7 @@ climate-conflict/
 ## Contents
 
 ### `paper/`
-The current draft, `main.tex`/`.pdf`, with its bibliography (`references.bib`) and figures (`figures/`).
+The current draft, `main.tex`/`.pdf`, with its bibliography (`references.bib`) and figures (`figures/`). The condensed writing samples `writing-sample-24`, `-15` and `-9` (`.tex`/`.pdf`) are named by page count and share the same bibliography and figures.
 
 ### `analysis/`
 See [`REPLICATION.md`](REPLICATION.md) for software, data sources, run order and the notebook behind each table and figure. Run `wind-IV.ipynb` first; the other notebooks read the panel it writes (`iv_panel_district.csv`).
