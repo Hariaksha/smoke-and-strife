@@ -15,3 +15,4 @@ data/administrative/gadm41_IDN_shp/
 data/climate/weather/*.zip
 data/unrest/*.xlsx
 data/unrest/*.csv
+analysis/fires_with_admin.csv
