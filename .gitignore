@@ -16,3 +16,4 @@ data/climate/weather/*.zip
 data/unrest/*.xlsx
 data/unrest/*.csv
 analysis/fires_with_admin.csv
+~$*
